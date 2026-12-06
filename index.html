@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Marketing Attendance – S.C. Gandhi BCA College</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2a5b'/%3E%3Cpath d='M18 33l10 10 18-22' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f5f9;color:#1b2638}
+[hidden]{display:none!important}
+h1{font-size:24px;color:#0b2a5b;margin:0 0 14px}h2,h3{color:#0b2a5b;margin:12px 0 6px}
+input,select{width:100%;padding:9px 11px;border:1px solid #cdd7e6;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,.btn:focus-visible{outline:2px solid #6ea8f0;outline-offset:1px}
+label{display:block;font-size:13px;color:#566179;margin:8px 0}
+.btn{border:1px solid #cdd7e6;background:#fff;color:#0b2a5b;padding:9px 14px;border-radius:8px;cursor:pointer;font:inherit;transition:background .15s}
+.btn:hover{background:#e8f1fd}.btn:disabled{opacity:.5}
+.pri{background:#0b2a5b;color:#fff;border-color:#0b2a5b}.pri:hover{background:#15407f}
+.dan{color:#b3261e}.sm{padding:4px 10px;font-size:13px}.wide{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}.row label,.row input,.row select{width:auto;margin:0}.sp{flex:1}
+.app{display:flex;min-height:100vh}
+.side{width:240px;background:#0b2a5b;color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh}
+.brand b{display:block;font-size:17px;line-height:1.3}.brand small{opacity:.7}
+.nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.nav button{background:none;border:0;color:#cfdcf5;text-align:left;padding:10px 12px;border-radius:8px;font:inherit;cursor:pointer}
+.nav button:hover,.nav button.on{background:#1d4686;color:#fff}
+#main{flex:1;padding:24px;max-width:1100px;min-width:0}
+.panel{background:#fff;border:1px solid #e1e7f0;border-radius:12px;padding:16px;margin-bottom:16px;animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.card{background:#fff;border:1px solid #e1e7f0;border-top:3px solid #9cc3f5;border-radius:12px;padding:14px}
+.card small{color:#566179;display:block}.card b{font-size:26px;color:#0b2a5b}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}
+th,td{padding:9px 10px;border-bottom:1px solid #edf0f5;text-align:left}th{background:#f3f5f9;font-size:13px;color:#566179}
+.r{text-align:right;white-space:nowrap}.empty{color:#6b778c;padding:18px}
+.bar{height:8px;background:#e6edf7;border-radius:8px;min-width:90px;overflow:hidden}.bar i{display:block;height:100%;background:#1f8a5b;transition:width .4s}.bar i.lo{background:#d64545}
+tr.low td{background:#fdeeee}
+.tag{padding:2px 10px;border-radius:12px;font-size:13px}.tag.P{background:#e3f6ec;color:#16734c}.tag.A{background:#fde8e8;color:#b3261e}
+.seg{border:1px solid #cdd7e6;background:#fff;padding:6px 12px;cursor:pointer;font:inherit}
+.seg.p{border-radius:8px 0 0 8px}.seg.a{border-radius:0 8px 8px 0;margin-left:-1px}
+.seg.p.on{background:#1f8a5b;color:#fff;border-color:#1f8a5b}.seg.a.on{background:#d64545;color:#fff;border-color:#d64545}
+tr.rP td:first-child{box-shadow:inset 3px 0 #1f8a5b}tr.rA td:first-child{box-shadow:inset 3px 0 #d64545}
+.warn{background:#fff6e0;border:1px solid #f0d58a;border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.list{max-height:180px;overflow:auto;font-size:13px;color:#b3261e}
+.err{color:#b3261e;min-height:1.2em;margin:4px 0}
+.act{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #edf0f5;cursor:pointer}
+.act:hover{background:#f3f8ff}.act small{color:#6b778c;display:block}
+.modal{position:fixed;inset:0;background:rgba(11,42,91,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.box{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:420px;animation:in .2s}
+.box .row{justify-content:flex-end;margin:10px 0 0}
+#toasts{position:fixed;bottom:16px;right:16px;display:grid;gap:8px;z-index:60}
+.toast{background:#0b2a5b;color:#fff;padding:10px 16px;border-radius:10px;animation:in .2s}.toast.er{background:#b3261e}
+.ld{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99}
+.spin{width:34px;height:34px;border:4px solid #dbe7f8;border-top-color:#0b2a5b;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(#e8f1fd,#fff);padding:16px}
+.lbox{background:#fff;border:1px solid #e1e7f0;border-radius:16px;padding:28px;width:100%;max-width:380px}
+.pw{display:flex;gap:8px}.pw input{flex:1}
+@media(max-width:800px){.app{flex-direction:column}.side{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center}
+.nav{flex-direction:row;flex-wrap:wrap}#main{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.side,.no-print,button,input,select{display:none!important}#main{padding:0}body.pr #mon{display:none}}
+</style>
+</head>
+<body>
+<div id="ld" class="ld"><div class="spin"></div><p>Loading your records…</p></div>
+
+<div id="login" class="login" hidden>
+  <form id="lf" class="lbox">
+    <h1 id="lc"></h1>
+    <p>Digital Marketing Attendance Management System</p>
+    <label>Password
+      <span class="pw"><input id="lp" type="password" autocomplete="current-password" autofocus><button type="button" class="btn" id="eye">Show</button></span>
+    </label>
+    <p class="err" id="le"></p>
+    <button class="btn pri wide">Login</button>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="brand"><b id="bc"></b><small>Digital Marketing Attendance</small></div>
+    <nav class="nav" id="nav"></nav>
+    <button class="btn" id="out">Logout</button>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div id="toasts"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script>
+/* IndexedDB layer. Every write resolves only after the transaction has committed. */
+const DB = (() => {
+  let d;
+  const T = (stores, mode, f) => new Promise((ok, no) => {
+    let t, r;
+    try { t = d.transaction(stores, mode); } catch (e) { return no(e); }
+    t.oncomplete = () => ok(r);
+    t.onabort = () => no(t.error || new Error('Database error'));
+    f(t, v => { r = v; });
+  });
+  const each = (t, store, fn) => {
+    const c = t.objectStore(store).openCursor();
+    c.onsuccess = () => { const x = c.result; if (x) { fn(x); x.continue(); } };
+  };
+  return {
+    open: () => new Promise((ok, no) => {
+      if (!window.indexedDB) return no(new Error('IndexedDB is not supported'));
+      const q = indexedDB.open('scgandhi_dm_attendance', 1);
+      q.onupgradeneeded = () => {
+        const x = q.result;
+        x.createObjectStore('students', { keyPath: 'roll' });
+        x.createObjectStore('lectures', { keyPath: 'id' });
+      };
+      q.onsuccess = () => { d = q.result; ok(); };
+      q.onerror = () => no(q.error);
+      q.onblocked = () => no(new Error('Database blocked by another tab'));
+    }),
+    all: s => T([s], 'readonly', (t, o) => { const q = t.objectStore(s).getAll(); q.onsuccess = () => o(q.result); }),
+    put: (s, v) => T([s], 'readwrite', t => { t.objectStore(s).put(v); }),
+    add: (s, v) => T([s], 'readwrite', t => { t.objectStore(s).add(v); }),
+    // edit student; if roll changes, move attendance marks to the new roll in the same transaction
+    edit: (old, s) => T(['students', 'lectures'], 'readwrite', t => {
+      const S = t.objectStore('students');
+      if (old === s.roll) { S.put(s); return; }
+      S.delete(old); S.add(s);
+      each(t, 'lectures', c => {
+        const l = c.value;
+        if (old in l.marks) { l.marks[s.roll] = l.marks[old]; delete l.marks[old]; c.update(l); }
+      });
+    }),
+    del: roll => T(['students', 'lectures'], 'readwrite', t => {
+      t.objectStore('students').delete(roll);
+      each(t, 'lectures', c => { const l = c.value; if (roll in l.marks) { delete l.marks[roll]; c.update(l); } });
+    }),
+    bulk: arr => T(['students'], 'readwrite', (t, o) => {
+      const R = { n: 0, f: 0 }; o(R);
+      arr.forEach(s => {
+        const q = t.objectStore('students').add(s);
+        q.onsuccess = () => R.n++;
+        q.onerror = e => { e.preventDefault(); R.f++; };
+      });
+    }),
+    restore: (students, lectures, replace) => T(['students', 'lectures'], 'readwrite', (t, o) => {
+      const R = { s: 0, l: 0 }; o(R);
+      const S = t.objectStore('students'), Lc = t.objectStore('lectures');
+      if (replace) { S.clear(); Lc.clear(); }
+      students.forEach(s => { const q = replace ? S.put(s) : S.add(s); q.onsuccess = () => R.s++; q.onerror = e => e.preventDefault(); });
+      lectures.forEach(l => { const q = replace ? Lc.put(l) : Lc.add(l); q.onsuccess = () => R.l++; q.onerror = e => e.preventDefault(); });
+    })
+  };
+})();
+</script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), LS = localStorage;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const COL = () => LS.col || 'S.C. Gandhi BCA College';
+const today = () => new Date().toLocaleDateString('en-CA');
+const fd = d => new Date(d + 'T00:00').toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+const pcs = x => x.t ? x.pc.toFixed(1) + '%' : '—';
+const bar = x => `<div class="bar"><i class="${x.pc < 75 ? 'lo' : ''}" style="width:${x.pc}%"></i></div>`;
+const st = (r, ls) => { let p = 0, a = 0; ls.forEach(l => { const v = l.marks[r]; if (v == 'P') p++; else if (v == 'A') a++; }); const t = p + a; return { p, a, t, pc: t ? p * 100 / t : 0 }; };
+const hash = async p => crypto.subtle ? [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('scg' + p)))].map(b => b.toString(16).padStart(2, '0')).join('') : 'p' + btoa(p);
+const errm = e => e.name == 'QuotaExceededError' ? 'Storage is full. Download a backup and free up space.' : (e.message || String(e));
+let S = [], L = [], view = 'dash', at = { d: today(), l: 1, m: {} }, sq = '', q = '', sel = '', so = 1;
+
+const toast = (m, e) => { const t = document.createElement('div'); t.className = 'toast' + (e ? ' er' : ''); t.textContent = m; $('#toasts').append(t); setTimeout(() => t.remove(), 3800); };
+const modal = (html, ok, fn) => new Promise(r => {
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box">${html}<p class="err"></p><div class="row"><button class="btn" data-v="0">Cancel</button><button class="btn pri" data-v="1">${ok || 'OK'}</button></div></div>`;
+  m.onclick = async e => {
+    const v = e.target.dataset.v; if (v == null) return;
+    if (v == '1' && fn) { try { const x = await fn(m); if (x) { m.querySelector('.err').textContent = x; return; } } catch (z) { m.querySelector('.err').textContent = errm(z); return; } }
+    m.remove(); r(v == '1');
+  };
+  document.body.append(m);
+});
+const dl = (n, t, m) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: m })); a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+const cv = rows => '\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+const csv = t => { const R = []; let r = [], c = '', k = 0; for (let i = 0; i < t.length; i++) { const x = t[i]; if (k) { if (x == '"') { if (t[i + 1] == '"') { c += '"'; i++; } else k = 0; } else c += x; } else if (x == '"') k = 1; else if (x == ',') { r.push(c); c = ''; } else if (x == '\n' || x == '\r') { if (x == '\r' && t[i + 1] == '\n') i++; r.push(c); R.push(r); r = []; c = ''; } else c += x; } if (c || r.length) { r.push(c); R.push(r); } return R; };
+const load = async () => {
+  S = (await DB.all('students')).sort((a, b) => a.roll.localeCompare(b.roll, undefined, { numeric: true }));
+  L = (await DB.all('lectures')).sort((a, b) => a.date.localeCompare(b.date) || a.lec - b.lec);
+};
+const month = () => LS.rm ?? today().slice(0, 7);
+const per = () => L.filter(l => l.date.startsWith(month()));
+const due = () => LS.rem != '0' && (S.length || L.length) && (!LS.lb || Date.now() - LS.lb > 6048e5);
+const match = (s, t) => (s.roll + ' ' + s.name).toLowerCase().includes(t.toLowerCase());
+
+/* ---------- views ---------- */
+const V = {
+dash() {
+  const t = today(), c = ls => { let p = 0, a = 0; ls.forEach(l => Object.values(l.marks).forEach(v => v == 'P' ? p++ : a++)); return { p, a, t: p + a, pc: p + a ? p * 100 / (p + a) : 0 }; };
+  const A = c(L), T = c(L.filter(l => l.date == t));
+  const cards = [['Registered students', S.length], ['Lectures conducted', L.length], ["Today's attendance", T.t ? `${T.pc.toFixed(1)}% (${T.p} present, ${T.a} absent)` : 'Not taken yet'], ['Total present', A.p], ['Total absent', A.a], ['Overall attendance', pcs(A)]];
+  const rec = L.slice(-8).reverse().map(l => { const x = st('', []), v = Object.values(l.marks), p = v.filter(z => z == 'P').length; return `<div class="act" data-a="openatt" data-d="${l.date}" data-l="${l.lec}"><div><b>${fd(l.date)}, Lecture ${l.lec}</b><small>${p} present, ${v.length - p} absent</small></div></div>`; }).join('');
+  return `<h1>Dashboard</h1><div class="cards">${cards.map(([k, v]) => `<div class="card"><small>${k}</small><b${String(v).length > 12 ? ' style="font-size:16px"' : ''}>${v}</b></div>`).join('')}</div>
+  <div class="panel"><h3>Recent attendance activity</h3>${rec || '<p class="empty">No attendance saved yet. Open Take Attendance to start.</p>'}</div>`;
+},
+stu() {
+  return `<div class="row"><h1 class="sp">Students</h1><button class="btn" data-a="exps">Export list</button><button class="btn" data-a="imp">Import CSV / Excel</button><button class="btn pri" data-a="adds">Add student</button><input type="file" id="if" accept=".csv,.xlsx,.xls" hidden data-i="if"></div>
+  <div class="panel"><input placeholder="Search by name or roll number" data-i="sq" value="${esc(sq)}"><table id="stb"></table></div>`;
+},
+att() {
+  atLoad();
+  return `<h1>Take Attendance</h1><div class="panel"><div class="row"><label>Date <input type="date" id="ad" value="${at.d}" data-i="ad"></label><label>Lecture <select id="al" data-i="al"></select></label><span id="ast"></span></div>
+  <div class="row"><button class="btn" data-a="allp">Mark all present</button><button class="btn" data-a="alla">Mark all absent</button><span class="sp"></span><b id="acnt"></b></div>
+  <table><tbody id="atb"></tbody></table><div class="row" style="margin-top:12px"><button class="btn pri" data-a="saveatt">Save attendance</button></div></div>`;
+},
+rep() {
+  return `<h1>Attendance Reports</h1><div class="panel no-print"><label>Month <input type="month" id="rm" value="${month()}" data-i="rm"></label><small>Clear the month to see all-time figures.</small></div><div id="mon"></div>
+  <div class="panel"><div class="no-print"><h3>Individual student report</h3><div class="row"><input id="rq" placeholder="Search name or roll number" value="${esc(q)}" data-i="rq"><select id="rsel" data-i="rsel"></select><button class="btn" data-a="print">Print</button></div></div><div id="sbody"></div></div>`;
+},
+bak() {
+  return `<h1>Backup &amp; Restore</h1><div class="panel"><h3>Download backup</h3><p>${S.length} students and ${L.length} lectures. Last backup: <b>${LS.lb ? new Date(+LS.lb).toLocaleString('en-IN') : 'never'}</b></p><button class="btn pri" data-a="bk">Download backup (JSON)</button></div>
+  <div class="panel"><h3>Restore from backup</h3><p>The file is checked first, and nothing changes until you confirm.</p><button class="btn" data-a="rs">Choose backup file</button><input type="file" id="rf" accept=".json" hidden data-i="rf"></div>`;
+},
+set() {
+  return `<h1>Settings</h1><div class="panel"><h3>College</h3><label>College name<input id="cn" value="${esc(COL())}"></label><label>Subject<input value="Digital Marketing" disabled></label><button class="btn pri" data-a="savecol">Save</button></div>
+  <div class="panel"><h3>Change password</h3><label>Current password<input type="password" id="p0"></label><label>New password (min 6 characters)<input type="password" id="p1"></label><label>Confirm new password<input type="password" id="p2"></label><button class="btn pri" data-a="savepw">Change password</button></div>
+  <div class="panel"><h3>Backup reminder</h3><label><input type="checkbox" id="rem" ${LS.rem != '0' ? 'checked' : ''} data-i="rem" style="width:auto"> Remind me weekly to download a backup</label></div>`;
+}
+};
+
+/* ---------- students ---------- */
+const drawStu = () => {
+  const f = S.filter(s => match(s, sq));
+  $('#stb').innerHTML = f.length ? '<tr><th>Roll no.<th>Name<th></tr>' + f.map(s => `<tr><td>${esc(s.roll)}<td>${esc(s.name)}<td class="r"><button class="btn sm" data-a="edit" data-r="${esc(s.roll)}">Edit</button> <button class="btn sm dan" data-a="del" data-r="${esc(s.roll)}">Delete</button></tr>`).join('') : `<tr><td class="empty">${S.length ? 'No student matches your search.' : 'No students yet. Add one, or import a CSV or Excel file.'}</tr>`;
+};
+const form = async o => {
+  const ok = await modal(`<h3>${o ? 'Edit' : 'Add'} student</h3><label>Roll number<input id="fr" value="${esc(o?.roll)}"></label><label>Student name<input id="fn" value="${esc(o?.name)}"></label>`, 'Save student', async m => {
+    const roll = m.querySelector('#fr').value.trim().toUpperCase(), name = m.querySelector('#fn').value.trim().replace(/\s+/g, ' ');
+    if (!roll || !name) return 'Roll number and name are required.';
+    if (S.some(s => s.roll == roll && s.roll != o?.roll)) return 'This roll number already exists.';
+    await (o ? DB.edit(o.roll, { roll, name }) : DB.add('students', { roll, name }));
+  });
+  if (ok) { await load(); go(view); toast('Student saved'); }
+};
+const parse = rows => {
+  rows = rows.filter(r => r.some(c => String(c).trim()));
+  const h = rows[0] && /roll|name/i.test(rows[0].join(' ')) ? 1 : 0; rows = rows.slice(h);
+  const seen = new Set(), ok = [], bad = [];
+  rows.forEach((r, i) => {
+    const roll = String(r[0] ?? '').trim().toUpperCase(), name = String(r[1] ?? '').trim().replace(/\s+/g, ' ');
+    const e = !roll ? 'missing roll number' : !name ? 'missing name' : seen.has(roll) ? 'duplicate in file' : S.some(s => s.roll == roll) ? 'already registered' : '';
+    if (e) bad.push(`Row ${i + 1 + h}: ${esc(roll)} ${esc(name)} (${e})`); else { seen.add(roll); ok.push({ roll, name }); }
+  });
+  return { ok, bad };
+};
+
+/* ---------- attendance ---------- */
+const atLoad = () => { const r = L.find(l => l.date == at.d && l.lec == at.l); at.m = { ...(r ? r.marks : {}) }; };
+const atDraw = () => {
+  const sv = L.find(l => l.date == at.d && l.lec == at.l); let p = 0, a = 0;
+  S.forEach(s => { const v = at.m[s.roll]; if (v == 'P') p++; else if (v == 'A') a++; });
+  $('#al').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<option value="${n}" ${n == at.l ? 'selected' : ''}>Lecture ${n}${L.some(l => l.date == at.d && l.lec == n) ? ' (saved)' : ''}</option>`).join('');
+  $('#ast').textContent = sv ? 'Saved attendance loaded. Edit it and save again.' : 'New lecture. Nothing saved yet.';
+  $('#acnt').textContent = `Present ${p} | Absent ${a} | Unmarked ${S.length - p - a}`;
+  $('#atb').innerHTML = S.length ? S.map(s => { const v = at.m[s.roll] || ''; return `<tr class="r${v}"><td>${esc(s.roll)}<td>${esc(s.name)}<td class="r"><button class="seg p ${v == 'P' ? 'on' : ''}" data-a="mk" data-r="${esc(s.roll)}" data-v="P">Present</button><button class="seg a ${v == 'A' ? 'on' : ''}" data-a="mk" data-r="${esc(s.roll)}" data-v="A">Absent</button></tr>`; }).join('') : '<tr><td class="empty">Add students first.</tr>';
+};
+
+/* ---------- reports ---------- */
+const drawMon = () => {
+  const p = per(), r = S.map(s => ({ s, ...st(s.roll, p) })).sort((a, b) => so * ((b.t ? b.pc : -1) - (a.t ? a.pc : -1)));
+  $('#mon').innerHTML = `<div class="panel"><div class="row no-print"><b class="sp">Monthly report: ${p.length} lectures conducted</b><select data-i="so"><option value="1" ${so > 0 ? 'selected' : ''}>Highest % first</option><option value="-1" ${so < 0 ? 'selected' : ''}>Lowest % first</option></select><button class="btn" data-a="expmon">Export CSV</button></div>${r.length ? '<table><tr><th>Roll no.<th>Name<th>Lectures<th>Present<th>Absent<th>%<th><th></tr>' + r.map(x => `<tr class="${x.t && x.pc < 75 ? 'low' : ''}"><td>${esc(x.s.roll)}<td>${esc(x.s.name)}<td>${x.t}<td>${x.p}<td>${x.a}<td>${pcs(x)}<td>${bar(x)}<td><button class="btn sm no-print" data-a="view" data-r="${esc(x.s.roll)}">Report</button></tr>`).join('') + '</table><small>Rows in red are below 75%.</small>' : '<p class="empty">No students yet.</p>'}</div>`;
+};
+const fillSel = () => {
+  const o = S.filter(s => match(s, q)); if (!o.some(s => s.roll == sel)) sel = o[0]?.roll || '';
+  $('#rsel').innerHTML = o.map(s => `<option value="${esc(s.roll)}" ${s.roll == sel ? 'selected' : ''}>${esc(s.roll)} - ${esc(s.name)}</option>`).join('');
+};
+const drawBody = () => {
+  const s = S.find(x => x.roll == sel);
+  if (!s) { $('#sbody').innerHTML = '<p class="empty">No student selected.</p>'; return; }
+  const p = per(), a = st(s.roll, p), o = st(s.roll, L), ms = {};
+  L.forEach(l => { const k = l.date.slice(0, 7); (ms[k] = ms[k] || []).push(l); });
+  const hist = p.filter(l => l.marks[s.roll]);
+  $('#sbody').innerHTML = `<h2>${esc(s.name)} <small>Roll ${esc(s.roll)}</small></h2><p>${esc(COL())}, Digital Marketing, ${month() || 'All time'}</p>
+  <div class="cards"><div class="card"><small>Total lectures</small><b>${a.t}</b></div><div class="card"><small>Present</small><b>${a.p}</b></div><div class="card"><small>Absent</small><b>${a.a}</b></div><div class="card"><small>Attendance</small><b>${pcs(a)}</b></div></div>${bar(a)}<p>All-time attendance: ${pcs(o)}</p>
+  <h3>Monthly summary</h3><table><tr><th>Month<th>Lectures<th>Present<th>Absent<th>%</tr>${Object.keys(ms).sort().map(k => { const x = st(s.roll, ms[k]); return x.t ? `<tr><td>${k}<td>${x.t}<td>${x.p}<td>${x.a}<td>${pcs(x)}</tr>` : ''; }).join('') || '<tr><td colspan="5" class="empty">No attendance recorded yet.</tr>'}</table>
+  <h3>Date-wise history</h3><table><tr><th>Date<th>Lecture<th>Status</tr>${hist.map(l => `<tr><td>${fd(l.date)}<td>${l.lec}<td><span class="tag ${l.marks[s.roll]}">${l.marks[s.roll] == 'P' ? 'Present' : 'Absent'}</span></tr>`).join('') || '<tr><td colspan="3" class="empty">No lectures in this period.</tr>'}</table>`;
+};
+
+/* ---------- actions ---------- */
+const act = {
+  adds: () => form(),
+  edit: b => form(S.find(s => s.roll == b.dataset.r)),
+  async del(b) {
+    const r = b.dataset.r, s = S.find(x => x.roll == r), n = L.filter(l => r in l.marks).length;
+    if (!await modal(`<h3>Delete student?</h3><p>${esc(s.name)} (${esc(r)}) and their ${n} attendance record(s) will be removed permanently.</p>`, 'Delete')) return;
+    try { await DB.del(r); await load(); go(view); toast('Student deleted'); } catch (e) { toast(errm(e), 1); }
+  },
+  imp: () => $('#if').click(),
+  exps: () => dl('students.csv', cv([['Roll Number', 'Student Name'], ...S.map(s => [s.roll, s.name])]), 'text/csv'),
+  mk: b => { at.m[b.dataset.r] = b.dataset.v; atDraw(); },
+  allp: () => { S.forEach(s => at.m[s.roll] = 'P'); atDraw(); },
+  alla: () => { S.forEach(s => at.m[s.roll] = 'A'); atDraw(); },
+  openatt: b => { at.d = b.dataset.d; at.l = +b.dataset.l; go('att'); },
+  async saveatt() {
+    if (!S.length) return toast('Add students first.', 1);
+    const u = S.filter(s => !at.m[s.roll]).length; if (u) return toast(`${u} student(s) not marked yet.`, 1);
+    const c = S.filter(s => at.m[s.roll] == 'P').length, ex = L.some(l => l.date == at.d && l.lec == at.l);
+    if (!await modal(`<h3>${ex ? 'Update' : 'Save'} attendance?</h3><p>${fd(at.d)}, Lecture ${at.l}<br>${c} present, ${S.length - c} absent</p>`, ex ? 'Update' : 'Save')) return;
+    try {
+      const marks = {}; S.forEach(s => marks[s.roll] = at.m[s.roll]);
+      await DB.put('lectures', { id: at.d + '_' + at.l, date: at.d, lec: at.l, marks, saved: Date.now() });
+      await load(); atDraw(); toast('Attendance saved');
+    } catch (e) { toast(errm(e), 1); }
+  },
+  view: b => { sel = b.dataset.r; q = ''; $('#rq').value = ''; fillSel(); drawBody(); $('#sbody').scrollIntoView({ behavior: 'smooth' }); },
+  print: () => { window.print(); },
+  expmon() {
+    const p = per(); dl(`Monthly_Attendance_${month() || 'all'}.csv`, cv([['Roll Number', 'Student Name', 'Lectures', 'Present', 'Absent', 'Attendance %'], ...S.map(s => { const x = st(s.roll, p); return [s.roll, s.name, x.t, x.p, x.a, x.t ? x.pc.toFixed(1) : '']; })]), 'text/csv');
+  },
+  bk() {
+    dl(`SCGandhi_DM_Attendance_Backup_${today()}.json`, JSON.stringify({ app: 'scg-dm-attendance', v: 1, at: new Date().toISOString(), students: S, lectures: L }, null, 1), 'application/json');
+    LS.lb = Date.now(); go('bak'); toast('Backup downloaded');
+  },
+  rs: () => $('#rf').click(),
+  savecol() { const v = $('#cn').value.trim(); if (!v) return toast('Enter a college name.', 1); LS.col = v; brand(); toast('Saved'); },
+  async savepw() {
+    const [a, b, c] = ['#p0', '#p1', '#p2'].map(i => $(i).value);
+    if (await hash(a) != LS.pw) return toast('Current password is incorrect.', 1);
+    if (b.length < 6) return toast('New password must be at least 6 characters.', 1);
+    if (b != c) return toast('New passwords do not match.', 1);
+    LS.pw = await hash(b); ['#p0', '#p1', '#p2'].forEach(i => $(i).value = ''); toast('Password changed');
+  },
+  go: b => go(b.dataset.v)
+};
+const inp = {
+  sq: v => { sq = v.value; drawStu(); },
+  ad: v => { if (v.value) { at.d = v.value; atLoad(); atDraw(); } },
+  al: v => { at.l = +v.value; atLoad(); atDraw(); },
+  rm: v => { LS.rm = v.value; drawMon(); drawBody(); },
+  so: v => { so = +v.value; drawMon(); },
+  rq: v => { q = v.value; fillSel(); drawBody(); },
+  rsel: v => { sel = v.value; drawBody(); },
+  rem: v => { LS.rem = v.checked ? '1' : '0'; },
+  async if(v) {
+    const f = v.files[0]; v.value = ''; if (!f) return; let rows;
+    try {
+      if (/\.csv$/i.test(f.name)) rows = csv(await f.text());
+      else { if (!window.XLSX) throw Error('The Excel reader could not load (internet needed). Save the file as CSV and import that.'); const w = XLSX.read(await f.arrayBuffer()); rows = XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]], { header: 1, raw: false, defval: '' }); }
+    } catch (z) { return toast(errm(z), 1); }
+    const { ok, bad } = parse(rows);
+    const go2 = await modal(`<h3>Import preview</h3><p><b>${ok.length}</b> valid, <b>${bad.length}</b> will fail.</p><div class="list">${bad.slice(0, 50).join('<br>')}</div>`, ok.length ? `Import ${ok.length} students` : 'Close');
+    if (go2 && ok.length) { try { const r = await DB.bulk(ok); await load(); go(view); toast(`Imported ${r.n}, failed ${r.f + bad.length}`); } catch (z) { toast(errm(z), 1); } }
+  },
+  async rf(v) {
+    const f = v.files[0]; v.value = ''; if (!f) return;
+    let d; try { d = JSON.parse(await f.text()); } catch { return toast('This file is not a valid backup.', 1); }
+    const okS = x => x && typeof x.roll == 'string' && x.roll && typeof x.name == 'string' && x.name;
+    const okL = x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && Number.isInteger(x.lec) && x.lec > 0 && x.marks && typeof x.marks == 'object' && Object.values(x.marks).every(z => z == 'P' || z == 'A');
+    if (d?.app != 'scg-dm-attendance' || !Array.isArray(d.students) || !Array.isArray(d.lectures) || !d.students.every(okS) || !d.lectures.every(okL)) return toast('Invalid backup: this file was not made by this system or is damaged.', 1);
+    const students = d.students.map(s => ({ roll: s.roll.toUpperCase(), name: s.name })), lectures = d.lectures.map(l => ({ id: l.date + '_' + l.lec, date: l.date, lec: l.lec, marks: l.marks, saved: l.saved || Date.now() }));
+    let rp = false;
+    const ok = await modal(`<h3>Restore backup?</h3><p>File contains ${students.length} students and ${lectures.length} lectures.<br>Currently saved: ${S.length} students, ${L.length} lectures.</p><p>By default, only records that are missing are added and existing data is kept.</p><label><input type="checkbox" id="rp" style="width:auto"> Replace ALL current data with this backup (cannot be undone)</label>`, 'Restore', m => { rp = m.querySelector('#rp').checked; });
+    if (!ok) return;
+    try { const r = await DB.restore(students, lectures, rp); await load(); go('bak'); toast(`Restored: ${r.s} students, ${r.l} lectures added`); } catch (e) { toast(errm(e), 1); }
+  }
+};
+
+/* ---------- shell ---------- */
+const NAV = [['dash', 'Dashboard'], ['stu', 'Students'], ['att', 'Take Attendance'], ['rep', 'Attendance Reports'], ['bak', 'Backup & Restore'], ['set', 'Settings']];
+const after = { stu: drawStu, att: atDraw, rep: () => { drawMon(); fillSel(); drawBody(); } };
+const go = v => {
+  view = v; document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v == v));
+  $('#main').innerHTML = (due() && v != 'bak' ? '<div class="warn no-print">Weekly reminder: download a backup so your records are safe. <button class="btn sm" data-a="go" data-v="bak">Back up now</button></div>' : '') + V[v]();
+  after[v]?.(); history.replaceState(null, '', '#' + v); scrollTo(0, 0);
+};
+const brand = () => { $('#lc').textContent = COL(); $('#bc').textContent = COL(); };
+const showApp = () => {
+  $('#login').hidden = true; $('#app').hidden = false; brand();
+  $('#nav').innerHTML = NAV.map(([k, t]) => `<button data-v="${k}" data-a="go">${t}</button>`).join('');
+  go(NAV.some(n => '#' + n[0] == location.hash) ? location.hash.slice(1) : 'dash');
+};
+$('#main').onclick = e => { const b = e.target.closest('[data-a]'); if (b) act[b.dataset.a]?.(b); };
+$('#nav').onclick = e => { const b = e.target.closest('[data-a]'); if (b) act.go(b); };
+$('#main').oninput = e => { if (e.target.type != 'file') inp[e.target.dataset.i]?.(e.target); };
+$('#main').onchange = e => { if (e.target.type == 'file') inp[e.target.dataset.i]?.(e.target); };
+$('#eye').onclick = () => { const p = $('#lp'), h = p.type == 'password'; p.type = h ? 'text' : 'password'; $('#eye').textContent = h ? 'Hide' : 'Show'; };
+$('#lf').onsubmit = async e => {
+  e.preventDefault();
+  if (await hash($('#lp').value) == LS.pw) { LS.ses = '1'; $('#lp').value = ''; $('#le').textContent = ''; showApp(); }
+  else $('#le').textContent = 'Wrong password. Try again.';
+};
+$('#out').onclick = () => { delete LS.ses; $('#app').hidden = true; $('#login').hidden = false; brand(); };
+
+(async () => {
+  try {
+    await DB.open(); if (!LS.pw) LS.pw = await hash('admin@123');
+    await load(); if (navigator.storage?.persist) navigator.storage.persist();
+  } catch (e) {
+    $('#ld').innerHTML = `<p style="max-width:420px;text-align:center"><b>Could not open the saved records.</b><br>${esc(errm(e))}<br>Private or incognito windows are not supported. Use a normal browser window.</p>`; return;
+  }
+  $('#ld').hidden = true; brand();
+  LS.ses ? showApp() : ($('#login').hidden = false);
+})();
+})();
+</script>
+</body>
+</html>
