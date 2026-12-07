@@ -4,7 +4,7 @@ A static website (HTML, CSS, JavaScript). All records are saved permanently in y
 
 ## Run locally
 Double-click `index.html` to open it in Chrome or Edge, or run `python -m http.server` in this folder and open http://localhost:8000.
-Default password: `admin@123` (change it under Settings).
+Default password:(change it under Settings).
 
 ## Publish on GitHub Pages
 1. Upload `index.html` (the whole website is inside this one file; no folders needed) to the `main` branch of the `Atsc` repository.
